@@ -1,0 +1,19 @@
+# Backend Dependencies
+fastapi>=0.115.0
+uvicorn[standard]==0.30.1
+sqlalchemy==2.0.30
+pymysql==1.1.1
+cryptography==42.0.8
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-dotenv==1.0.1
+pydantic[email]==2.7.3
+python-multipart==0.0.9
+pydantic-settings==2.14.2
+
+# Frontend Dependencies
+streamlit>=1.30.0
+plotly>=5.0.0
+pandas>=1.4.0
+numpy>=1.20.0
+requests>=2.27.0

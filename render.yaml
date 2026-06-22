@@ -1,0 +1,29 @@
+services:
+  # 1. FastAPI Backend Web Service
+  - type: web
+    name: shopnova-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt pydantic-settings
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./ecommerce.db
+      - key: SECRET_KEY
+        value: change-this-to-a-long-random-secret-key-in-production-min-32-chars
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      - key: FRONTEND_URL
+        value: "*"
+
+  # 2. Streamlit Frontend Web Service
+  - type: web
+    name: shopnova-frontend
+    env: python
+    buildCommand: pip install streamlit plotly pandas requests
+    startCommand: streamlit run streamlit_app.py --server.port $PORT
+    envVars:
+      - key: BASE_URL
+        value: https://shopnova-backend.onrender.com # Change this to your deployed backend URL
